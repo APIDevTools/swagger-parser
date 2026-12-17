@@ -4,6 +4,18 @@ const { expect } = require("chai");
 const SwaggerParser = require("../../..");
 const path = require("../../utils/path");
 
+describe("OpenAPI 3.1 schema validation", () => {
+  it("accepts a document containing only reusable components", async () => {
+    const api = {
+      openapi: "3.1.2",
+      info: { title: "Shared components", version: "1.0.0" },
+      components: { schemas: { Identifier: { type: "string" } } },
+    };
+
+    expect(await SwaggerParser.validate(api)).to.deep.equal(api);
+  });
+});
+
 describe("Invalid APIs (Swagger 2.0 schema validation)", () => {
   let tests = [
     {
