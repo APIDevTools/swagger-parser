@@ -1,6 +1,12 @@
 # Change Log
 
-All notable changes will be documented in this file.
+Release notes for v11 and later are published on [GitHub Releases](https://github.com/APIDevTools/swagger-parser/releases). For upgrades to v13:
+
+- [v13.0.0](https://github.com/APIDevTools/swagger-parser/releases/tag/v13.0.0) requires Node.js `^20.19.0 || >=22.12.0` and adopts JSON Schema Ref Parser v15 behavior.
+- [v13.1.0](https://github.com/APIDevTools/swagger-parser/releases/tag/v13.1.0) raises the minimum Node.js version to 22.19.0 and updates JSON Schema Ref Parser to v16.
+
+Earlier release notes are preserved below.
+
 Swagger Parser adheres to [Semantic Versioning](http://semver.org/).
 
 ## [v10.0.0](https://github.com/APIDevTools/swagger-parser/tree/v10.0.0) (2020-07-10)
