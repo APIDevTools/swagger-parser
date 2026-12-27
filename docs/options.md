@@ -84,7 +84,16 @@ Swagger Parser comes with built-in support for validating against the [Swagger 2
 
 You can disable either (or both) of these built-in validators by setting them to false.
 
-| Option(s) | Type      | Description                                                                                                                                                                                                                                             |
-| :-------- | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `schema`  | `boolean` | Set to `false` to disable validating against the [Swagger 2.0 Schema](https://github.com/OAI/OpenAPI-Specification/tree/master/schemas/v2.0) or [OpenAPI 3.0 Schema](https://github.com/OAI/OpenAPI-Specification/blob/master/schemas/v3.0/schema.json) |
-| `spec`    | `boolean` | Set to `false` to disable validating against the [Swagger 2.0 Specification](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md).                                                                                                 |
+| Option(s)               | Type      | Description                                                                                                                                                                                                                                             |
+| :---------------------- | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `schema`                | `boolean` | Set to `false` to disable validating against the [Swagger 2.0 Schema](https://github.com/OAI/OpenAPI-Specification/tree/master/schemas/v2.0) or [OpenAPI 3.0 Schema](https://github.com/OAI/OpenAPI-Specification/blob/master/schemas/v3.0/schema.json) |
+| `spec`                  | `boolean` | Set to `false` to disable validating against the [Swagger 2.0 Specification](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md).                                                                                                 |
+| `maxRepeatedProperties` | `number`  | Limits extra property visits through [shared objects](#shared-objects) during schema validation. Defaults to 1,000,000.                                                                                                                                 |
+
+### Shared objects
+
+A schema can appear at many paths after dereferencing. The schema validator visits each path, even when two paths point to the same object. Set `validate.maxRepeatedProperties` to limit the extra work. The default is 1,000,000.
+
+The first visit to an object or array is free. Each later visit counts all properties and array elements beneath it, including nested references. If the total exceeds the limit, `validate()` rejects with a `RangeError` before running the schema validator. The limit accepts non-negative safe integers and resets on each call. It does not apply when `validate.schema` is `false`.
+
+Recursive schemas can use `$ref` as usual. For in-memory input, a direct JavaScript object cycle causes a `ReferenceError` during schema validation.

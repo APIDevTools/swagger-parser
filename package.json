@@ -79,7 +79,7 @@
     "typescript-eslint": "^8.70.0"
   },
   "dependencies": {
-    "@apidevtools/json-schema-ref-parser": "^16.0.3",
+    "@apidevtools/json-schema-ref-parser": "^16.1.10",
     "@apidevtools/openapi-schemas": "^2.1.0",
     "@apidevtools/swagger-methods": "^3.0.2",
     "@types/json-schema": "^7.0.15",

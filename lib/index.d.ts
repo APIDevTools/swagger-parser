@@ -353,6 +353,12 @@ declare namespace SwaggerParser {
       schema?: boolean;
 
       /**
+       * Maximum extra property visits through shared objects during schema validation.
+       * Defaults to 1,000,000. The first visit to each object is free.
+       */
+      maxRepeatedProperties?: number;
+
+      /**
        * If set to `false`, then validating against the Swagger 2.0 Specification is disabled.
        */
       spec?: boolean;

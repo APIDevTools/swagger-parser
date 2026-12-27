@@ -12,7 +12,8 @@ on:
 
 jobs:
   node_tests:
-    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    # Branch protection expects Node 22 checks even when the runtime is pinned to a patch.
+    name: Node ${{ startsWith(matrix.node, '22.') && '22' || matrix.node }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:

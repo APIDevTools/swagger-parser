@@ -4,7 +4,7 @@ import SwaggerParser = require("../../lib");
 
 const baseUrl = "http://example.com/api";
 const openapiPath = "my-api.json";
-const options: SwaggerParser.Options = {};
+const options: SwaggerParser.Options = { validate: { maxRepeatedProperties: 10000 } };
 const promiseResolve = (_: object) => undefined;
 const promiseReject = (_: Error) => undefined;
 const callback = (_err: Error | null, _api?: object) => undefined;
