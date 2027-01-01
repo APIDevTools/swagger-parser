@@ -103,6 +103,16 @@ describe("Invalid APIs (Swagger 2.0 schema validation)", () => {
       valid: false,
       file: "oneof.yaml",
     },
+    {
+      name: "OpenAPI 3.1 server variable with a description",
+      valid: true,
+      file: "server-variable-description.yaml",
+    },
+    {
+      name: "OpenAPI 3.1 server variable with a non-string description",
+      valid: false,
+      file: "server-variable-description.yaml",
+    },
   ];
 
   it('should pass validation if "options.validate.schema" is false', async () => {

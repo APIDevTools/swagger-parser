@@ -1,0 +1,13 @@
+openapi: "3.1.0"
+info:
+  version: "1.0.0"
+  title: Valid API
+
+servers:
+  - url: https://{host}/v1
+    variables:
+      host:
+        default: example.com
+        description: The host name # <--- Allowed by the Server Variable Object
+
+paths: {}

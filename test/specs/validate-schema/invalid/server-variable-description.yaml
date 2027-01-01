@@ -1,0 +1,13 @@
+openapi: "3.1.0"
+info:
+  version: "1.0.0"
+  title: Invalid API
+
+servers:
+  - url: https://{host}/v1
+    variables:
+      host:
+        default: example.com
+        description: 12345 # <--- Must be a string
+
+paths: {}
